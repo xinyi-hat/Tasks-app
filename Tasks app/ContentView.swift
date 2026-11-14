@@ -12,7 +12,7 @@ struct ContentView: View {
             }
             Tab("ToDoリスト", systemImage: "list.bullet") {
                 NavigationStack {
-                    ToDoListView(todos: <#[Todo]#>)
+                    ToDoListView()
                 }
             }
             Tab("カレンダー", systemImage: "calendar") {

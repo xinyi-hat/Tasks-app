@@ -7,6 +7,7 @@ struct AddListView: View {
     @Environment(\.dismiss) var dismiss
     @Query private var todos: [Todo]
     @Environment(\.modelContext) var context
+    var onSave: () -> Void
     
     var body: some View {
         ZStack {
@@ -77,9 +78,17 @@ struct AddListView: View {
     private func addToDo() {
         let Todo = Todo(title: title, note: note, isCompleted: false)
         context.insert(Todo)
+        
+        do {
+            try context.save()
+            
+            onSave()
+            
+            title = ""
+            note = ""
+            
+        } catch {
+            print("保存エラー: \(error)")
+        }
     }
-}
-
-#Preview {
-    AddListView()
 }

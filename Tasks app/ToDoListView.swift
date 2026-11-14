@@ -3,15 +3,24 @@ import SwiftData
 
 struct ToDoListView: View {
     @State private var isSheetShow = false
-    let todos: [Todo]
+    @Query private var todos: [Todo]
+    @AppStorage("Title") var title: String = ""
+    @AppStorage("Note") var note: String = ""
     var body: some View {
         VStack {
             HStack {
                 Text("○やること")
                     .font(Font.system(.title, design: .rounded))
                     .bold()
-                Spacer()
+                ForEach(todos) { Todo in
+                    VStack {
+                        Text(title)
+                        Text(note)
+                    }
+                }
+                
             }
+            .padding()
             HStack {
                 Text("○買うもの")
                     .font(Font.system(.title, design: .rounded))
@@ -31,15 +40,9 @@ struct ToDoListView: View {
             }
         }
         .sheet(isPresented: $isSheetShow) {
-            AddListView()
+            AddListView {
+                isSheetShow = false
+            }
         }
     }
-}
-#Preview {
-    ToDoListView(todos: [
-        Todo(title: "買い物に行く", note: "aa", isCompleted: true),
-        Todo(title: "買い物に行く", note: "aa", isCompleted: true),
-        Todo(title: "買い物に行く", note: "aa", isCompleted: true)
-                        ])
-        .modelContainer(for: Todo.self)
 }
