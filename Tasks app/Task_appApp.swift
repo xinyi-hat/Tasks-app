@@ -7,7 +7,7 @@ struct Tasks_appApp: App {
         WindowGroup {
                 ContentView()
             }
-        .modelContainer(for: Todo.self)
+        .modelContainer(for: [Todo.self, ShoppingList.self, Tasks.self])
         }
     }
 

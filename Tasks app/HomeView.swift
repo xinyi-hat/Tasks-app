@@ -2,10 +2,22 @@ import SwiftUI
 
 struct HomeView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+       
+        NavigationLink{
+            DivideView()
+        } label: {
+            Image(systemName: "scissors")
+                .font(.system(size:30))
+                .frame(width: 70, height: 70)
+                .foregroundStyle(Color.blue)
+                .background(.gray.opacity(0.2))
+                .cornerRadius(200)
+        }
     }
 }
 
 #Preview {
-    HomeView()
+    NavigationStack {
+        HomeView()
+    }
 }
